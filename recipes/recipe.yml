@@ -6,7 +6,7 @@ name: bluefin-vj
 description: This is my personal OS image.
 
 # the base image to build on top of (FROM) and the version tag to use
-base-image: ghcr.io/ublue-os/silverblue-main
+base-image: ghcr.io/ublue-os/bluefin-dx
 image-version: latest # You can pin to a specific version of Fedora as well
 
 # module configuration, executed in order
@@ -20,11 +20,20 @@ modules:
   - type: dnf
     repos:
       copr:
+        - sneexy/floorp # Firefox-based customizable browser
         - atim/starship
+        files:
+          - https://negativo17.org/repos/fedora-steam.repo
     install:
       packages:
         - micro
         - starship
+        - floorp
+        - waydroid
+        - neovim
+        - scrcpy
+        - steam
+        - steam-devices # Adds udev rules for controllers and VR hardware
     remove:
       packages:
         # example: removing firefox (in favor of the flatpak)
@@ -38,7 +47,6 @@ modules:
         scope: system
         # If no repo information is specified, Flathub will be used by default
         install: # system flatpaks we want all users to have and not remove
-          - org.mozilla.firefox
           - org.gnome.Loupe
       - scope: user # Also add Flathub user repo, but no user packages
 
