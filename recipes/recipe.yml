@@ -22,6 +22,7 @@ modules:
       copr:
         - sneexy/floorp # Firefox-based customizable browser
         - atim/starship
+        - zeno/scrcpy
       files:
         - https://negativo17.org/repos/fedora-steam.repo
     install:
