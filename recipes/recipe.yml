@@ -23,18 +23,13 @@ modules:
         - sneexy/floorp # Firefox-based customizable browser
         - atim/starship
         - zeno/scrcpy
-      files:
-        - https://negativo17.org/repos/fedora-steam.repo
     install:
       packages:
         - micro
         - starship
         - floorp
-        - waydroid
         - neovim
         - scrcpy
-        - steam
-        - steam-devices # Adds udev rules for controllers and VR hardware
     remove:
       packages:
         # example: removing firefox (in favor of the flatpak)
