@@ -30,6 +30,7 @@ modules:
         - floorp
         - neovim
         - scrcpy
+        - waydroid
     remove:
       packages:
         - firefox
